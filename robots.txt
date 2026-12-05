@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elea-acs.github.io/elea/sitemap.xml
