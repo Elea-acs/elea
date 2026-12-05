@@ -161,6 +161,11 @@ section{padding:80px 0}
 .steps p{font-size:.86rem;color:var(--muted)}
 
 /* faq */
+.trk-box{max-width:620px;margin:0 auto}#trkForm{display:flex;gap:10px;flex-wrap:wrap}#trkForm input{flex:1 1 220px;padding:13px 16px;border:1.5px solid #cfdcd4;border-radius:999px;font:inherit;min-width:0}#trkForm .order{width:auto;padding:0 26px;min-height:46px}
+.trk-last{background:none;border:0;color:var(--rose-dark);text-decoration:underline;cursor:pointer;margin:10px 4px 0;font:inherit;font-size:.9rem}
+.trk-card{background:#fff;border-radius:16px;padding:16px 18px;margin-top:14px;box-shadow:0 4px 18px rgba(30,60,45,.08)}.trk-card h4{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 4px}.trk-card small{color:var(--muted)}.trk-items{margin:8px 0;font-size:.92rem}
+.trk-steps{display:flex;margin-top:12px}.trk-steps div{flex:1;text-align:center;font-size:.76rem;color:#9aa8a0;position:relative}.trk-steps div:before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#dfe9e3;margin:0 auto 4px;line-height:22px;color:#fff;font-weight:700}.trk-steps div.on{color:var(--rose-dark);font-weight:600}.trk-steps div.on:before{content:"\2713";background:var(--rose)}
+.trk-bad{background:#fdecea;color:#b00020;border-radius:10px;padding:8px 12px;margin-top:10px;font-weight:600;font-size:.9rem}.trk-msg{margin-top:10px;font-size:.9rem;color:var(--muted)}.trk-err{color:#b00020;margin-top:14px;text-align:center}
 .faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px}
 .faq summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;font-size:.96rem}
@@ -413,6 +418,11 @@ body.adm-on{overflow:hidden}
 .ap-ph input{display:none}
 .set-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.set-g label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.88rem}.set-g input,.set-g select{padding:9px;border:1px solid #cfdcd4;border-radius:8px;font:inherit}.set-g small{font-weight:400;color:var(--muted)}
 .ao-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}.ao-links a{color:var(--rose-dark);font-weight:600;font-size:.88rem}.ao-links .nolink{color:#b00020;font-size:.82rem}
+.shm{position:fixed;inset:0;background:rgba(20,35,28,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}.shm-in{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:18px;position:relative;max-height:96vh;overflow:auto}.shm-in h3{margin:0 30px 10px 0}.shm-x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:28px;cursor:pointer}
+.shm-img{background:#f3f8f5;border-radius:12px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);margin-bottom:10px}.shm-img img{width:100%;max-height:50vh;object-fit:contain;border-radius:12px}
+.shm textarea{width:100%;border:1px solid #cfdcd4;border-radius:10px;padding:8px;font:inherit;font-size:.86rem;margin-bottom:10px}.shm button{padding:10px 14px;border-radius:999px;border:1.5px solid var(--rose);background:#fff;color:var(--rose-dark);cursor:pointer;font:inherit;font-weight:600}.shm button.pri{background:var(--rose);color:#fff;width:100%;margin-bottom:10px}
+.shm .shm-x{border:0;background:none;padding:0;width:34px;height:34px;color:#333;font-size:28px;line-height:1}
+.shm-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.shm-row input{flex:1 1 180px;padding:10px;border:1px solid #cfdcd4;border-radius:999px;font:inherit;min-width:0}.shm small{color:var(--muted);display:block;line-height:1.4}
 .ap-photos{margin:10px 0 4px}.ap-photos small{font-weight:400;color:var(--muted)}.ap-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;max-width:420px}
 .slot{position:relative;aspect-ratio:1/1;border:1.5px dashed #d9bcc8;border-radius:10px;overflow:hidden;background:#f3f8f5}.slot.has{border-style:solid;border-color:#cfe0d6}.slot label{display:flex;width:100%;height:100%;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--rose);font-size:.7rem}.slot img{width:100%;height:100%;object-fit:cover}.slot input{display:none}
 .slot-x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:1;font-size:15px;padding:0}.slot.busy{opacity:.5;pointer-events:none}
@@ -466,7 +476,7 @@ body.adm-on{overflow:hidden}
   <div class="container nav">
     <a href="#home" class="logo" aria-label="Elea Accessories"><img class="logo-img" src="logo.png" alt="Elea Accessories"></a>
     <nav class="links" id="links">
-      <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#how">How to Order</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#admin" class="m-admin">Admin login</a>
+      <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#how">How to Order</a><a href="#track">Track Order</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#admin" class="m-admin">Admin login</a>
     </nav>
     <div class="nav-r">
       <a class="nav-admin" href="#admin" id="navAdmin" aria-label="Admin login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span>Admin</span></a>
@@ -549,6 +559,17 @@ body.adm-on{overflow:hidden}
   </div>
 </section>
 
+<section id="track">
+  <div class="container">
+    <div class="head reveal"><span class="eyebrow">Your Orders</span><h2>Track Your Order</h2><p>Type your order number (for example EL123456) or the mobile number you ordered with.</p></div>
+    <div class="trk-box">
+      <form id="trkForm" autocomplete="off"><input id="trkIn" placeholder="Order number or mobile number" inputmode="text" aria-label="Order number or mobile number"><button class="order" id="trkBtn" type="submit">Check status</button></form>
+      <button type="button" class="trk-last" id="trkLast" hidden></button>
+      <div id="trkOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="container">
     <div class="head reveal"><span class="eyebrow">Questions</span><h2>Frequently Asked</h2></div>
@@ -578,7 +599,7 @@ body.adm-on{overflow:hidden}
   <div class="container">
     <div class="logo"><img class="logo-img lw" src="logo-white.png" alt="Elea Accessories"></div>
     <div>Baby accessories, delivered with care.</div>
-    <div class="flinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#how">How to Order</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#" id="shareSite">Share this website</a></div>
+    <div class="flinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#how">How to Order</a><a href="#track">Track Order</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#" id="shareSite">Share this website</a></div>
     <div>&copy; <span id="yr"></span> <span data-shop-name></span>. All rights reserved.</div>
   </div>
 </footer>
@@ -635,6 +656,7 @@ body.adm-on{overflow:hidden}
     <div class="ordno" id="doneNo"></div>
     <p id="doneMsg"></p>
     <p id="doneRate" style="margin-top:10px;font-size:.88rem;background:#fff8e1;border-radius:10px;padding:10px 12px">&#9733; After your order is confirmed, you can rate and review each product on our website. Open the product and tap <b>Write a review</b>. Keep your order number.</p>
+    <button type="button" class="trk-last" id="doneTrack" style="display:block;margin:10px auto 0">Track this order any time</button>
     <p id="doneShot" style="margin-top:12px;color:var(--muted);font-size:.86rem"></p>
     <a class="order green" id="doneWa" href="#" target="_blank" rel="noopener" style="display:none;margin-top:14px;text-decoration:none;text-align:center">Open WhatsApp again (if it did not open)</a>
     <button class="order" id="doneBtn" style="margin-top:18px">Continue Shopping</button>
@@ -1062,6 +1084,36 @@ $('orderBtn').onclick=()=>{
 ['cName','cPhone','cAddr'].forEach(i=>$(i).addEventListener('input',()=>{$(i).classList.remove('bad');$('err').classList.remove('show');}));
 $('payBack').onclick=()=>setView('cart');
 $('copyNum').onclick=()=>{try{navigator.clipboard.writeText(GPAY_NUMBER.replace(/\s/g,''));toast('Number copied');}catch(e){toast(GPAY_NUMBER);}};
+/* ---------- customer order tracking ---------- */
+(function(){
+  let tcid='';try{tcid=localStorage.getItem('trkCid')||'';if(!tcid){tcid=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,24);localStorage.setItem('trkCid',tcid);}}catch(e){tcid='c'+Math.random().toString(36).slice(2,12);}
+  const out=$('trkOut'),inp=$('trkIn'),btn=$('trkBtn');
+  const LBL={Pending:'We are checking your payment',Confirmed:'Payment confirmed, preparing your order',Delivered:'Delivered',Cancelled:'Cancelled'};
+  const E=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function card(o){
+    const st=o.status,rank={Pending:0,Confirmed:1,Delivered:2}[st];
+    const steps=st==='Cancelled'?'<div class="trk-bad">This order was cancelled. Please message us on WhatsApp if you have questions.</div>'
+      :'<div class="trk-steps"><div class="on">Order<br>received</div><div class="'+(rank>=1?'on':'')+'">Payment<br>confirmed</div><div class="'+(rank>=2?'on':'')+'">Delivered</div></div><div class="trk-msg">'+E(LBL[st])+'</div>';
+    return '<div class="trk-card"><h4><span>'+E(o.no)+'</span><span>'+money(o.total)+'</span></h4><small>'+E(o.when)+'</small><div class="trk-items">'+E(o.items)+'</div>'+steps+'</div>';
+  }
+  async function search(q){
+    q=String(q||'').trim();if(!q)return;
+    out.innerHTML='';
+    if(!SHEET_URL){out.innerHTML='<div class="trk-err">Order tracking is not available yet. Please message us on WhatsApp.</div>';return;}
+    const isNo=/^[A-Za-z]{1,3}[\s-]?\d{4,}$/.test(q);
+    btn.disabled=true;btn.textContent='Checking...';
+    try{
+      const u=SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'action=track&cid='+tcid+'&'+(isNo?'no='+encodeURIComponent(q.replace(/[\s-]/g,'')):'phone='+encodeURIComponent(q));
+      const j=await (await fetch(u)).json();
+      out.innerHTML=j.ok?j.orders.map(card).join(''):'<div class="trk-err">'+E(j.error||'Could not check right now.')+'</div>';
+    }catch(e){out.innerHTML='<div class="trk-err">Could not check right now. Please check your internet and try again.</div>';}
+    btn.disabled=false;btn.textContent='Check status';
+  }
+  $('trkForm').addEventListener('submit',e=>{e.preventDefault();search(inp.value);});
+  let ln='';try{ln=localStorage.getItem('lastOrderNo')||'';}catch(e){}
+  if(ln){const b=$('trkLast');b.hidden=false;b.textContent='Check my last order ('+ln+')';b.onclick=()=>{inp.value=ln;search(ln);};}
+  $('doneTrack').onclick=()=>{let n='';try{n=localStorage.getItem('lastOrderNo')||'';}catch(e){}openCart(false);inp.value=n;$('track').scrollIntoView({behavior:'smooth'});if(n)search(n);};
+})();
 let shotData='',locData=null;
 /* shrink the screenshot in the phone first, so it uploads fast even on slow internet */
 function shrinkImage(file){return new Promise((res,rej)=>{
@@ -1395,7 +1447,7 @@ function rowHTML(p,open){
    +'<label>Status<select class="f-av"><option value="ok"'+(av==='ok'?' selected':'')+'>Available</option><option value="out"'+(av==='out'?' selected':'')+'>Sold out</option><option value="hidden"'+(av==='hidden'?' selected':'')+'>Hidden</option></select></label>'
    +'<label>Discount %<input class="f-disc" type="number" step="1" min="0" max="90" value="'+(p.disc||'')+'" placeholder="0"></label>'
    +'<label>Offer ends<input class="f-end" type="date" value="'+esc(p.discEnds||'')+'"></label>'
-   +'</div>'+photosHTML(p)+'<details class="ap-more"'+(open?' open':'')+'><summary>Product details: description, benefits, how to use, ingredients</summary>'+detHTML(p)+'</details><div class="ap-f"><span class="ap-msg"></span><button data-view>View on website</button><button class="dn" data-del>Delete</button><button class="pri" data-save>Save</button></div></div>';
+   +'</div>'+photosHTML(p)+'<details class="ap-more"'+(open?' open':'')+'><summary>Product details: description, benefits, how to use, ingredients</summary>'+detHTML(p)+'</details><div class="ap-f"><span class="ap-msg"></span><button data-share>Share</button><button data-view>View on website</button><button class="dn" data-del>Delete</button><button class="pri" data-save>Save</button></div></div>';
 }
 function delHTML(){
   if(!dels.length)return '';
@@ -1512,6 +1564,7 @@ A('tProd').addEventListener('click',async e=>{
     catch(err){toast(err.message);t.disabled=false;}
     return;
   }
+  if(t.matches('[data-share]')){const id=Number(t.closest('.ap').dataset.id);const p=prods.find(x=>x.id===id);if(p)openShare(p);return;}
   if(t.matches('[data-view]')){
     const id=Number(t.closest('.ap').dataset.id);t.disabled=true;
     try{if(typeof loadSheetProducts==='function')await loadSheetProducts();}catch(e){}
@@ -1531,7 +1584,7 @@ A('tProd').addEventListener('click',async e=>{
     try{
       const j=await call('addProduct',d);let prod=j.product,note='Product added';
       for(let k=0;k<fl.length;k++){A('nMsg').textContent='Product added. Uploading photo '+(k+1)+' of '+fl.length+'...';try{prod=(await sendPhoto(prod.id,fl[k],k+1)).product;note='Product and '+(k+1)+' photo'+(k?'s':'')+' added';}catch(pe){note='Product added, but photo '+(k+1)+' failed: '+pe.message+' (use the photo boxes on the product)';break;}}
-      prods.push(prod);drawProds();toast(note);if(typeof loadSheetProducts==='function')loadSheetProducts();
+      prods.push(prod);drawProds();toast(note);setTimeout(()=>openShare(prod,true),500);if(typeof loadSheetProducts==='function')loadSheetProducts();
     }
     catch(err){A('nMsg').className='ap-msg bad';A('nMsg').textContent=err.message;t.disabled=false;}
   }
@@ -1594,6 +1647,76 @@ A('tOrd').addEventListener('click',async e=>{
   }
 });
 
+/* ---------- share one product (image card + link) to WhatsApp / Instagram / Facebook / a client ---------- */
+function shareData(p){
+  const sale=Number(p.sale)>0?Number(p.sale):Number(p.price),off=Number(p.off)||0;
+  const link=baseUrl()+'#product-'+p.id;
+  const cap='✨ '+p.name+(p.short?'\n'+p.short:'')+'\n\n'+(off>0?'🔥 '+off+'% OFF  ':'')+'Price: '+money(sale)+(p.size?'  ('+p.size+')':'')+'\n\n🛒 Order here: '+link+'\n'+SHOP_NAME;
+  return {link,cap,sale,off};
+}
+function loadImg(src,cors){return new Promise((res,rej)=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=src;});}
+async function buildCard(p,usePhoto){
+  const pub=PRODUCTS.find(x=>x.id==p.id)||{};
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const grd=x.createLinearGradient(0,0,0,H);grd.addColorStop(0,'#fdf1f5');grd.addColorStop(1,'#eaf3ee');x.fillStyle=grd;x.fillRect(0,0,W,H);
+  const ph=(p.imgs&&p.imgs.find(Boolean))||p.img||'';
+  let im=null;
+  if(usePhoto&&ph){try{im=await loadImg(ph,true);}catch(e){im=null;}}
+  if(!im){
+    const svg=art({type:pub.type||'bow',c:pub.c||'#f0b8c8',name:'',pans:pub.pans||[]}).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" ');
+    im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),false);
+    x.drawImage(im,190,70,700,700);
+  }else{
+    const ah=1000,r=Math.max(W/im.width,ah/im.height),w=im.width*r,h=im.height*r;
+    x.save();x.beginPath();x.rect(0,0,W,ah);x.clip();x.drawImage(im,(W-w)/2,(ah-h)/2,w,h);x.restore();
+  }
+  const d=shareData(p);
+  if(d.off>0){x.fillStyle='#d4486a';x.beginPath();x.roundRect?x.roundRect(40,40,190,86,43):x.rect(40,40,190,86);x.fill();x.fillStyle='#fff';x.font='bold 48px sans-serif';x.textAlign='center';x.fillText('-'+d.off+'%',135,100);}
+  // bottom panel
+  x.fillStyle='#fff';x.fillRect(0,1000,W,350);
+  x.textAlign='left';x.fillStyle='#1f3a2d';x.font='bold 54px Georgia,serif';
+  const words=String(p.name).split(' ');let lines=[],cur='';
+  words.forEach(w=>{const t=cur?cur+' '+w:w;if(x.measureText(t).width>W-150&&cur){lines.push(cur);cur=w;}else cur=t;});lines.push(cur);lines=lines.slice(0,2);
+  lines.forEach((l,i)=>x.fillText(l,60,1075+i*62));
+  x.fillStyle='#b8456a';x.font='bold 62px sans-serif';x.fillText(money(d.sale),60,1075+lines.length*62+40);
+  x.fillStyle='#5b6b62';x.font='34px sans-serif';x.fillText('Order on our website or WhatsApp',60,1305);
+  try{const lg=document.querySelector('.logo-img');if(lg){const li=await loadImg(lg.src,false);const h=110,w=li.width/li.height*h;x.drawImage(li,W-w-50,1030,w,h);}}catch(e){}
+  x.fillStyle='#1f3a2d';x.font='bold 36px sans-serif';x.textAlign='right';x.fillText(SHOP_NAME,W-60,1305);
+  return c;
+}
+async function cardBlob(p){
+  let c=await buildCard(p,true);
+  try{return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.9));}
+  catch(e){c=await buildCard(p,false);return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.9));}
+}
+async function openShare(p,justAdded){
+  const d=shareData(p);
+  let box=document.getElementById('shModal');if(box)box.remove();
+  box=document.createElement('div');box.id='shModal';box.className='shm';
+  box.innerHTML='<div class="shm-in"><button class="shm-x" aria-label="Close">&times;</button><h3>'+(justAdded?'Product added. Share it now':'Share this product')+'</h3>'
+   +'<div class="shm-img" id="shImg">Preparing picture...</div>'
+   +'<textarea id="shCap" rows="6">'+esc(d.cap)+'</textarea>'
+   +'<button class="pri" id="shNative">Share picture + link (WhatsApp Status, Instagram, Facebook...)</button>'
+   +'<div class="shm-row"><input id="shNum" placeholder="Client WhatsApp number (optional) e.g. 919633239506" inputmode="tel"><button id="shWa">Send on WhatsApp</button></div>'
+   +'<div class="shm-row"><button id="shFb">Facebook</button><button id="shCopy">Copy text</button><button id="shDl">Download picture</button></div>'
+   +'<small>Instagram and WhatsApp Status: tap the first button and choose Instagram or WhatsApp Status. On a computer, download the picture, post it, and paste the copied text.</small></div>';
+  document.body.appendChild(box);
+  const close=()=>box.remove();box.querySelector('.shm-x').onclick=close;box.onclick=e=>{if(e.target===box)close();};
+  let blob=null,url='';
+  try{blob=await cardBlob(p);url=URL.createObjectURL(blob);box.querySelector('#shImg').innerHTML='<img alt="Share picture" src="'+url+'">';}
+  catch(e){box.querySelector('#shImg').textContent='Could not make the picture. You can still send the text.';}
+  const cap=()=>box.querySelector('#shCap').value;
+  box.querySelector('#shNative').onclick=async()=>{
+    if(blob){const f=new File([blob],'elea-'+p.id+'.jpg',{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:cap(),title:p.name});return;}catch(e){if(e&&e.name==='AbortError')return;}}}
+    if(navigator.share){try{await navigator.share({text:cap(),title:p.name});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    toast('Sharing pictures is not supported here. Use Download picture and Copy text.');
+  };
+  box.querySelector('#shWa').onclick=()=>{const n=box.querySelector('#shNum').value.replace(/\D/g,'');window.open('https://wa.me/'+(n.length>=8?n:'')+'?text='+encodeURIComponent(cap()),'_blank');};
+  box.querySelector('#shFb').onclick=()=>window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(d.link)+'&quote='+encodeURIComponent(p.name+' - '+money(d.sale)),'_blank');
+  box.querySelector('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(cap());toast('Text copied');}catch(e){box.querySelector('#shCap').select();document.execCommand('copy');toast('Text copied');}};
+  box.querySelector('#shDl').onclick=()=>{if(!url){toast('Picture not ready');return;}const a=document.createElement('a');a.href=url;a.download='elea-'+p.id+'.jpg';document.body.appendChild(a);a.click();a.remove();};
+}
 /* settings */
 function drawSet(){
   const sh=SHOPA||{};
