@@ -1355,7 +1355,7 @@ async function call(op,data){
   try{
     const u=SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'action=admin&op='+op+'&pw='+encodeURIComponent(pw)+'&cid='+cid+'&data='+encodeURIComponent(JSON.stringify(data||{}));
     const j=await (await fetch(u,{signal:ctl.signal})).json();
-    if(!j.ok){ if(/password|attempts|set up/i.test(j.error||''))logout(j.error); throw new Error(j.error||'Failed'); }
+    if(!j.ok){ if(op!=='changePassword'&&/password|attempts|set up/i.test(j.error||''))logout(j.error); throw new Error(j.error||'Failed'); }
     resetIdle();return j;
   }catch(e){ if(e.name==='AbortError')throw new Error('No answer from Google Sheet. Try again.'); throw e; }
   finally{clearTimeout(tm);}
@@ -1397,7 +1397,7 @@ async function post(op,data){
   try{
     const res=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({action:'admin',op:op,pw:pw,cid:cid,data:data}),signal:ctl.signal});
     const j=await res.json();
-    if(!j.ok){ if(/password|attempts|set up/i.test(j.error||''))logout(j.error); throw new Error(j.error||'Failed'); }
+    if(!j.ok){ if(op!=='changePassword'&&/password|attempts|set up/i.test(j.error||''))logout(j.error); throw new Error(j.error||'Failed'); }
     resetIdle();return j;
   }catch(e){ if(e.name==='AbortError')throw new Error('No answer from Google Sheet. Try again.'); if(e instanceof TypeError)throw new Error('Could not upload. Check the internet and that the Apps Script is deployed again (New version).'); throw e; }
   finally{clearTimeout(tm);}
@@ -1729,6 +1729,13 @@ function drawSet(){
    +'<label>UPI ID<input id="sUpi" value="'+esc(sh.upi||'')+'" placeholder="name@oksbi"><small>Used for the Open GPay button (INR only).</small></label>'
    +'<label>Email for new order alerts (optional)<input id="sMail" type="email" value="'+esc(sh.notifyEmail||'')+'" placeholder="you@gmail.com"><small>Includes the payment screenshot and location links. Run "Allow order email alerts" once in the Sheet menu.</small></label>'
    +'</div><div class="adm-tools" style="margin-top:12px"><button class="pri" id="sSave">Save settings</button><span class="ap-msg" id="sMsg"></span></div></div>'
+   +'<div class="adm-box"><h4>Change admin password</h4><div class="set-g">'
+   +'<label>Current password<input id="pCur" type="password" autocomplete="current-password"></label>'
+   +'<label>New password<input id="pNew" type="password" autocomplete="new-password"><small>At least 8 characters, with letters and numbers.</small></label>'
+   +'<label>Type the new password again<input id="pNew2" type="password" autocomplete="new-password"></label>'
+   +'</div><label style="display:block;margin-top:8px;font-size:.88rem"><input type="checkbox" id="pShow"> Show passwords</label>'
+   +'<div class="adm-tools" style="margin-top:12px"><button class="pri" id="pSave">Change password</button><span class="ap-msg" id="pMsg"></span></div>'
+   +'<small style="color:var(--muted)">Everyone who uses this password will have to log in again with the new one.</small></div>'
    +'<div class="adm-box"><h4>GPay QR code</h4><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'+(sh.qr?'<img src="'+esc(sh.qr)+'" alt="QR" style="width:120px;border-radius:10px;border:1px solid #ddd">':'<span style="color:var(--muted)">Using the built-in QR picture.</span>')
    +'<label class="filebtn" for="sQr">Upload new QR picture</label><input type="file" id="sQr" accept="image/*" hidden><span class="ap-msg" id="sQMsg"></span></div></div>';
   setRateUi();
@@ -1742,7 +1749,21 @@ A('tSet').addEventListener('change',async e=>{
     catch(err){m.className='ap-msg bad';m.textContent=err.message;}
   }
 });
+A('tSet').addEventListener('change',e=>{if(e.target.id==='pShow')['pCur','pNew','pNew2'].forEach(i=>A(i).type=e.target.checked?'text':'password');});
 A('tSet').addEventListener('click',async e=>{
+  if(e.target.id==='pSave'){
+    const m=A('pMsg'),cu=A('pCur').value,nw=A('pNew').value,n2=A('pNew2').value;
+    m.className='ap-msg bad';
+    if(!cu||!nw||!n2){m.textContent='Fill all three boxes.';return;}
+    if(nw.length<8||!/[A-Za-z]/.test(nw)||!/[0-9]/.test(nw)){m.textContent='New password: at least 8 characters, letters and numbers.';return;}
+    if(nw!==n2){m.textContent='The two new passwords do not match.';return;}
+    if(!confirm('Change the admin password now? Everyone will need to log in again with the new password.'))return;
+    e.target.disabled=true;m.className='ap-msg';m.textContent='Saving...';
+    try{await post('changePassword',{current:cu,next:nw,confirm:n2});pw=nw;try{sessionStorage.setItem('admPw',pw);}catch(x){}
+      A('pCur').value=A('pNew').value=A('pNew2').value='';m.className='ap-msg ok';m.textContent='Password changed. Use the new password next time you log in.';}
+    catch(err){m.className='ap-msg bad';m.textContent=err.message;}
+    e.target.disabled=false;return;
+  }
   if(e.target.id!=='sSave')return;
   const m=A('sMsg'),old=(SHOPA&&SHOPA.currency)||CURRENCY,nw=A('sCur').value,rate=A('sRate').value.trim();
   const d={currency:nw,whatsapp:A('sWa').value,gpayNumber:A('sGn').value,gpayName:A('sGname').value,upi:A('sUpi').value,notifyEmail:A('sMail').value};
