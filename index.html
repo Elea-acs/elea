@@ -1236,27 +1236,31 @@ async function load(){
   if(rng==='custom'){from=A('admFrom').value;to=A('admTo').value;if(!from||!to||from>to){toast('Choose a From and To date');return;}}
   else{[from,to]=range(rng);}
   A('admFrom').value=from;A('admTo').value=to;mark();
-  A('admLogin').hidden=true;A('admMain').hidden=false;A('admLogout').hidden=false;A('admRefresh').hidden=false;
-  A('admReport').innerHTML='<div class="adm-load">Loading your accounts...</div>';
+  if(booted){A('admLogin').hidden=true;A('admMain').hidden=false;A('admLogout').hidden=false;A('admRefresh').hidden=false;A('admReport').innerHTML='<div class="adm-load">Loading your accounts...</div>';}
+  else{A('admErr').textContent='Checking your password...';}   // the login box stays until the server says the password is right
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
   try{
-    let u,boot=!booted;
-    if(boot) u=SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'action=admin&op=boot&pw='+encodeURIComponent(pw)+'&cid='+cid+'&data='+encodeURIComponent(JSON.stringify({from:from,to:to,fresh:fresh?'1':''}));
-    else u=SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'action=report&pw='+encodeURIComponent(pw)+'&cid='+cid+'&from='+from+'&to='+to+(fresh?'&fresh=1':'');
+    const u=SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'action=report&pw='+encodeURIComponent(pw)+'&cid='+cid+'&from='+from+'&to='+to+(fresh?'&fresh=1':'');
     fresh=false;
-    const res=await fetch(u,{signal:ctl.signal});const jj=await res.json();
-    if(!jj.ok){ if(/password|attempts|set up/i.test(jj.error||'')){logout(jj.error);return;} A('admReport').innerHTML='<div class="adm-empty">'+esc(jj.error||'Could not load')+'</div>';return; }
-    const j=boot?jj.report:jj;
-    if(boot){ if(!j||!j.ok){A('admReport').innerHTML='<div class="adm-empty">Could not load</div>';return;}
-      booted=true;SHOPA=jj.shop||null;
-      if(jj.products&&jj.products.ok&&!prods){prods=jj.products.products;dels=jj.products.deleted||[];cats=jj.products.categories||[];}
-      if(jj.orders&&jj.orders.ok&&!ords){ords=jj.orders.orders;ordCounts=jj.orders.counts;}
-      if(jj.reviews&&jj.reviews.ok&&!revs){revs=jj.reviews.reviews;} }
+    const res=await fetch(u,{signal:ctl.signal});const j=await res.json();
+    if(!j.ok){ if(/password|attempts|set up/i.test(j.error||'')){logout(j.error);return;}
+      if(!booted){A('admErr').textContent=j.error||'Could not load';return;}
+      A('admReport').innerHTML='<div class="adm-empty">'+esc(j.error||'Could not load')+'</div>';return; }
+    // password accepted: only now open the admin screen
+    A('admErr').textContent='';A('admLogin').hidden=true;A('admMain').hidden=false;A('admLogout').hidden=false;A('admRefresh').hidden=false;
+    const first=!booted;booted=true;
     data=j;cur=(SHOPA&&SHOPA.currency)||j.currency||CURRENCY;try{sessionStorage.setItem('admPw',pw);}catch(e){}
+    if(first)prefetch();
     render();startBg();
   }catch(e){
     A('admReport').innerHTML='<div class="adm-empty">Could not reach your Google Sheet. Check your internet and try Refresh.</div>';
   }finally{clearTimeout(tm);}
+}
+/* after the first screen is shown, load products, orders and reviews at the same time so the other tabs open at once */
+function prefetch(){
+  if(!prods)call('products',{}).then(j=>{if(!prods){prods=j.products;dels=j.deleted||[];cats=j.categories||[];if(j.shop){SHOPA=j.shop;cur=SHOPA.currency||cur;}}}).catch(()=>{});
+  if(!ords)call('orders',{}).then(j=>{if(!ords){ords=j.orders;ordCounts=j.counts;}}).catch(()=>{});
+  if(!revs)call('reviews',{}).then(j=>{if(!revs)revs=j.reviews;}).catch(()=>{});
 }
 function chg(c,p,inv){
   if(!p)return '<em>&nbsp;</em>';
