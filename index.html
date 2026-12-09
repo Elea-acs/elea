@@ -636,6 +636,7 @@ body.adm-on{overflow:hidden}
       <div id="qrWrap"></div>
     </div>
     <a class="gpay" id="upiBtn" style="display:none" href="#">Open GPay to pay</a>
+    <a id="upiAny" style="display:none;text-align:center;font-size:.85rem;margin:-4px 0 12px" href="#">GPay did not open? Choose another UPI app</a>
     <div class="upl" id="shotBox">
       <b>Payment screenshot *</b>
       <label class="filebtn" for="shotIn">&#128247; Choose screenshot</label>
@@ -1075,8 +1076,14 @@ $('orderBtn').onclick=()=>{
   $('qrWrap').innerHTML=QR_IMAGE?`<img src="${QR_IMAGE}" alt="GPay QR code">`:'';
   $('upiTxt').textContent=UPI_ID?'UPI ID: '+UPI_ID:'';
   const upi=$('upiBtn');
-  if(UPI_ID&&CURRENCY==='INR'){upi.style.display='block';upi.href=`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(GPAY_NAME)}&am=${total}&cu=INR&tn=${encodeURIComponent('Order '+pending.no)}`;}
-  else upi.style.display='none';
+  const ua=navigator.userAgent||'',isAnd=/Android/i.test(ua),isIos=/iPhone|iPad|iPod/i.test(ua);
+  if(UPI_ID&&CURRENCY==='INR'&&(isAnd||isIos)){
+    // opens Google Pay itself (a plain upi:// link may open WhatsApp or another app that handles UPI)
+    const q=`pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(GPAY_NAME)}&am=${Number(total).toFixed(2)}&cu=INR&tn=${encodeURIComponent('Order '+pending.no)}`;
+    upi.style.display='block';
+    upi.href=isAnd?`intent://pay?${q}#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`:`gpay://upi/pay?${q}`;
+    $('upiAny').style.display='block';$('upiAny').href=`upi://pay?${q}`;
+  }else{upi.style.display='none';$('upiAny').style.display='none';}
   shotData='';locData=null;$('shotIn').value='';$('shotPrev').innerHTML='';$('shotBox').classList.remove('bad');$('payErr').classList.remove('show');
   $('locStat').className='lstat';$('locStat').textContent='Optional. Helps us deliver to the right place. You can also send it on WhatsApp.';$('locBtn').textContent='\ud83d\udccd Share my location';
   setView('pay');
